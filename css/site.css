@@ -47,11 +47,20 @@ header nav{margin-left:auto}
 .bars{transition:transform .6s}.playing .bars{animation:beat 2.6s ease-in-out infinite alternate}@keyframes beat{from{transform:scaleY(.6)}to{transform:scaleY(1.12)}}
 .tools button:active{opacity:.6}
 @media(max-width:1180px){.tools span{display:none}}
+/* 첫 화면에서는 메뉴가 왼쪽 빈 곳에 크게 떠 있다. 내려가거나 다른 화면으로 가면 위쪽 줄로 돌아간다 */
+header nav a{font-size:16px;color:#e6e9e8}
+@media(min-width:861px) and (min-height:600px){
+.float header nav{position:fixed;left:var(--pad);top:clamp(130px,23vh,260px);margin:0;flex-direction:column;align-items:flex-start;gap:clamp(2px,.8vh,10px);animation:drift 1.4s ease both}@keyframes drift{from{opacity:0;transform:translateX(-18px)}}
+.float header nav a{font:400 clamp(20px,1.55vw,26px)/clamp(46px,6vh,58px) var(--serif);color:#fff;padding-left:26px;text-shadow:0 0 14px #0a0e11,0 0 4px #0a0e11}
+.float header nav a::before{content:"";position:absolute;left:0;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;background:#fff;box-shadow:0 0 10px 2px #ffffff80;transition:transform .4s,box-shadow .4s}
+.float header nav a:hover::before,.float header nav a:focus-visible::before{transform:scale(1.5);box-shadow:0 0 16px 5px #ffffffa6}
+.float header nav a::after{left:26px;bottom:5px}
+}
 /* 화면 전환 */
 .js .view{display:none}.js .view.on{display:block;animation:rise 1.1s ease backwards}@keyframes rise{from{opacity:0}}
 /* 첫 화면 */
 .hero{position:relative;height:100vh;height:100svh;min-height:680px;overflow:hidden;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;background:radial-gradient(60% 46% at 50% 78%,#273137 0,#141b1f 45%,var(--night) 100%)}
-.hero .por{margin-top:clamp(80px,10.6vh,120px);width:clamp(96px,14.5vh,138px);padding:5px;border:1px solid #ffffff40}
+.hero .por{margin:clamp(52px,7.2vh,92px) 0 -16px;width:clamp(124px,18.6vh,184px);height:auto;filter:saturate(.72) brightness(.96);-webkit-mask-image:radial-gradient(ellipse 50% 47% at 50% 47%,#000 50%,#000c 66%,#0005 82%,#0000 100%);mask-image:radial-gradient(ellipse 50% 47% at 50% 47%,#000 50%,#000c 66%,#0005 82%,#0000 100%)}
 .hero h1{font-weight:200;font-size:clamp(50px,min(8.4vw,13vh),124px);line-height:1.15;letter-spacing:.16em;margin:clamp(14px,2.4vh,28px) -.16em 0 0}
 .hero .han{font:300 clamp(16px,1.5vw,20px)/1.8 var(--serif);color:var(--pearl);letter-spacing:.06em}
 .hero .ves{position:absolute;left:50%;bottom:7vh;width:min(720px,96vw,60vh);transform:translateX(-50%);filter:drop-shadow(0 30px 50px #000)}
