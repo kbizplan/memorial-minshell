@@ -1,6 +1,6 @@
 // 故 민덕기 선생 추모 홈페이지
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const src={K:['data/korea.js','KOREA'],W:['data/world.js','WORLD'],N:['data/names.js','NAMES']},PDF='data/korea-2002.pdf';
+const src={K:['data/korea.js?v=5','KOREA'],W:['data/world.js','WORLD'],N:['data/names.js','NAMES']},PDF='data/korea-2002.pdf';
 const load=k=>src[k][2]||(src[k][2]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src[k][0];s.onload=()=>ok(window[src[k][1]]);s.onerror=e=>{src[k][2]=null;no(e)};document.head.append(s)}));
 const label=(b,t)=>{b.setAttribute('aria-label',t);b.title=t};
 
@@ -92,7 +92,7 @@ addEventListener('DOMContentLoaded',go);
 }
 
 /* 소장목록 */
-const about={K:'이준상·민덕기 (2002), 「한국산 연체동물 목록」, 한국패류학회지 18(2): 93–217에 실린 1,560종입니다. 스캔한 논문에서 글자를 인식해 옮긴 초안이라 학명과 국명에 오류가 있을 수 있습니다. 비어 있는 이름은 판독을 보류한 항목입니다.'+(PDF?' 번호를 누르면 논문 원문이 열립니다.':''),W:'선생의 2011년 소장목록 7,186건입니다. 목록의 행 수이며 종의 수나 개체 수와는 다릅니다. 학명과 국명은 원자료의 표기를 그대로 두었습니다.'};
+const about={K:'이준상·민덕기 (2002), 「한국산 연체동물 목록」, 한국패류학회지 18(2): 93–217에 실린 1,560종입니다. 스캔한 논문의 글자를 옮긴 뒤 원문과 대조해 바로잡았습니다. 학명과 국명은 2002년 발표 당시의 표기이며, 드물게 옮긴 오류가 남아 있을 수 있습니다.'+(PDF?' 번호를 누르면 논문 원문이 열립니다.':''),W:'선생의 2011년 소장목록 7,186건입니다. 목록의 행 수이며 종의 수나 개체 수와는 다릅니다. 학명과 국명은 원자료의 표기를 그대로 두었습니다.'};
 let cur='K',page=0,hit=[],all=[];const N=20;
 function draw(){const n=Math.max(1,Math.ceil(hit.length/N));$('rows').replaceChildren(...hit.slice(page*N,page*N+N).map(r=>{const tr=document.createElement('tr');[r[1],r[4]||(cur==='K'?'(판독 보류)':'–'),r[3],r[2]].forEach((v,i)=>{const td=document.createElement('td');if(!i&&cur==='K'&&PDF&&r[5]){const a=document.createElement('a');a.href=PDF+'#page='+r[5];a.target='_blank';a.rel='noopener';a.textContent=v;td.append(a)}else td.textContent=v;tr.append(td)});return tr}));
 $('count').textContent=hit.length?hit.length.toLocaleString()+'건':'찾는 이름이 목록에 없습니다. 다른 이름이나 학명으로 찾아보세요.';$('pg').textContent=(page+1)+' / '+n;$('pv').disabled=!page;$('nx').disabled=page+1>=n}
