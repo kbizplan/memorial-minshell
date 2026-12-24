@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>故 민덕기 선생을 기리며</title>
+<meta name="claude:search" content="한국 패류학에 헌신한 故 민덕기 선생(1932~2026)의 추모 홈페이지. 눈이 내리는 첫 화면에서 눈송이를 누르면 선생이 모은 조개의 이름이 나타난다. 생애 나선, 閔 패류연구소 사진, 우리말 조개 이름, 저작, 기증 기록, 소장목록 검색. 검은 바탕과 흰 눈, 명조체의 장엄한 디자인. 온라인 추모관.">
+<meta name="description" content="예순에 조개를 만나 서른네 해. 故 민덕기(閔德基, 1932~2026) 선생의 생애와 閔 패류연구소의 기록.">
+<meta property="og:title" content="故 민덕기 선생을 기리며">
+<meta property="og:description" content="예순에 조개를 만나 서른네 해. 閔 패류연구소 설립자 민덕기 선생의 생애와 기록.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://kbizplan.github.io/memorial-minshell/">
+<meta property="og:image" content="https://kbizplan.github.io/memorial-minshell/img/og.jpg">
+<meta name="theme-color" content="#0a0e11">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500&family=Noto+Serif+KR:wght@200;300;400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+</head>
+<body>
+<canvas id="snow" aria-hidden="true"></canvas><div id="say" aria-hidden="true"></div>
+<header id="hd"><a class="mark" href="#home">故 민덕기 선생</a><nav id="nv" aria-label="주 메뉴"><a href="#life">생애</a><a href="#museum">閔 패류연구소</a><a href="#names">우리말 이름</a><a href="#works">저작</a><a href="#records">기증과 기록</a><a href="#catalog">소장목록</a></nav>
+<div class="tools"><button id="play" type="button" aria-label="음악 켜기" title="음악 켜기" hidden><svg class="ic bars" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9v6M9.7 6v12M14.4 8v8M19 10v4"/></svg><span>음악</span></button><button id="stop" type="button" aria-label="눈 멈추기" title="눈 멈추기"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M4.2 7.5l15.6 9M19.8 7.5l-15.6 9M9.6 4.6L12 7l2.4-2.4M9.6 19.4L12 17l2.4 2.4"/></svg><span>눈</span></button><button id="menu" type="button" aria-expanded="false" aria-controls="nv">메뉴</button></div></header>
+<!-- 추모곡: audio/memorial.mp3 파일을 넣으면 배경음악으로 흐르고 끄기 단추가 나타납니다 -->
+<div id="lyric" aria-hidden="true"></div>
+<audio id="song" src="audio/memorial.mp3" preload="metadata" loop></audio>
+<main>
+
+<div class="view on" id="v-home">
+<section class="hero" id="hero">
+<img class="por" src="img/portrait.jpg" width="233" height="311" alt="민덕기 선생 초상">
+<h1>민덕기</h1><p class="han">故 閔德基 선생<br>1932. 5. 12 – 2026. 11. 23</p>
+<div class="ves"><img src="img/vessel.webp" alt="연구소 로비에 있던 대왕조개" width="775" height="482"></div>
+<svg class="drift" viewBox="0 0 1440 150" preserveAspectRatio="none" aria-hidden="true"><path fill="#aab3b6" d="M0 42C170 4 330 16 520 34S900 0 1110 8s240 34 330 22V150H0Z"/><path fill="#d5dadb" d="M0 60C220 24 420 48 650 48S1080 20 1240 32s150 22 200 16V150H0Z"/><path fill="#f3f4f4" d="M0 74C260 46 480 66 760 60S1200 48 1440 68V150H0Z"/></svg>
+<button class="tip" id="tip" type="button"><i aria-hidden="true"></i><span>눈송이를 눌러 보세요<small>선생이 모은 조개의 이름이 나타납니다</small></span></button>
+</section>
+<section class="sec light trib"><blockquote>“조개를 모으는 시간은<br>수명에서 제외된다.”</blockquote><cite>선생의 말, 동아일보 2002년 10월 20일</cite>
+<div class="txt"><p>민덕기 선생은 평생의 생업을 마친 예순에 조개를 모으기 시작했습니다. 그리고 곧, 우리 바다의 조개들이 변변한 도감도 우리말 이름도 없이 남겨져 있다는 것을 알았습니다.</p>
+<p>선생은 한 해의 절반을 해변과 어촌에서 보냈습니다. 그물에 딸려 온 더미를 뒤지고, 현미경으로 1밀리미터 남짓한 고둥까지 가려냈습니다. 사재로 연구소를 세우고, 도감을 펴내고, 이름 없던 조개에 우리말 이름을 붙였습니다. 모은 표본의 일부는 생전에 전국의 박물관과 과학관에 나누었습니다.</p>
+<p>여든여섯에 신종을 발표하고, 여든일곱에 마지막 책을 펴냈습니다. 선생이 남긴 표본과 책과 이름은 지금도 우리 바다를 공부하는 이들의 곁에 있습니다.</p></div></section>
+<nav class="doors" aria-label="둘러보기">
+<a href="#life"><img src="img/lobby.jpg" srcset="img/lobby-s.jpg 800w, img/lobby.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>생애</b><span>아흔네 해를 조개의 나선으로 그렸습니다</span></a>
+<a href="#museum"><img src="img/hall.jpg" srcset="img/hall-s.jpg 800w, img/hall.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>閔 패류연구소</b><span>10만여 개체를 품었던 역삼동의 전시실</span></a>
+<a href="#names"><img src="img/rock.jpg" srcset="img/rock-s.jpg 800w, img/rock.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>우리말 이름</b><span>학명뿐이던 조개에 지어 준 이름</span></a>
+<a href="#works"><img src="img/drawer.jpg" srcset="img/drawer-s.jpg 800w, img/drawer.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>저작</b><span>책 일곱 권과 논문 일곱 편</span></a>
+<a href="#records"><img src="img/wood.jpg" srcset="img/wood-s.jpg 800w, img/wood.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>기증과 기록</b><span>여섯 기관에 나눈 표본</span></a>
+<a href="#catalog" style="grid-column:1/-1;height:clamp(220px,20vw,300px)"><img src="img/store.jpg" srcset="img/store-s.jpg 800w, img/store.jpg 1600w" sizes="(max-width:860px) 100vw, 50vw" alt="" loading="lazy"><b>소장목록</b><span>선생이 남긴 두 목록에서 이름을 찾아보실 수 있습니다</span></a></nav>
+<section class="sec word"><q>양계사업 은퇴 후 우리나라 연체동물 수집과 채집에 많은 관심과 노력을 기울여 대작을 완성하고 종 발굴에 지대한 업적을 남긴 인물</q><p>이준상 박사, 「한국 연체동물 174년 사」, 한국패류학회 창립 40주년 기념 논문, 2024</p></section>
+</div>
+
+<div class="view" id="v-life"><div class="top"><h2>생애</h2><p class="lead">앵무조개가 한 칸씩 방을 늘려 가듯, 선생의 아흔네 해를 한 해에 한 칸씩 그렸습니다. 밝은 칸이 조개와 함께한 시간입니다.</p></div>
+<div class="life"><div class="spin"><svg id="spiral" viewBox="-300 -300 600 600" role="img" aria-label="아흔네 칸으로 그린 조개 나선. 1992년 이후의 칸이 밝다"></svg></div><ol id="years"><li data-y="1932"><time>1932</time><h3>황해도에서 태어나다</h3><p>5월 12일 출생. 서울대학교 농과대학 축산학과(1952~1956)를 졸업하고 공군에서 복무했습니다.</p></li><li data-y="1960"><time>1960</time><h3>가르치고, 경영하다</h3><p>건국대학교 축산장 주임 겸 강사, 서울여자대학교 전임, 인산농원(주) 대표이사를 거쳐 1973년부터 약 20년간 양계업을 경영했습니다.</p></li><li data-y="1992"><time>1992</time><h3>예순에 조개를 만나다</h3><p>양계업을 정리하고 소일거리로 세계의 패류를 모으기 시작했습니다.</p></li><li data-y="1994"><time>1994</time><h3>우리 바다로 돌아서다</h3><p>우리 조개에 변변한 도감도, 우리말 이름도 없다는 것을 깨닫고 한국 연체동물에 집중했습니다. 한 해의 절반을 전국의 해변과 어촌에서 보냈습니다.</p></li><li data-y="1997"><time>1997</time><h3>閔 패류연구소를 세우다</h3><p>서울 역삼동 본인 건물 두 개 층, 약 100평에 전시실과 표본실, 수장고를 마련했습니다.</p></li><li data-y="2001"><time>2001</time><h3>첫 원색 도감을 펴내다</h3><p>『신원색 한국패류도감』에 1,207종을 실었습니다. 같은 해부터 전국의 박물관과 과학관에 표본을 기증했습니다.</p></li><li data-y="2004"><time>2004</time><h3>『한국패류도감』을 완성하다</h3><p>증보개정판에 1,681종을 담았습니다. 이듬해부터 2019년까지 한국패류학회 이사로 일했습니다.</p></li><li data-y="2018"><time>2018</time><h3>여든여섯에 신종을 발표하다</h3><p>오봉산입술대고둥아재비를 신종으로 기재하고, 이듬해 여든일곱에 『한국의 비해산 패류』를 펴냈습니다.</p></li><li data-y="2026"><time>2026</time><h3>영면하다</h3><p>11월 23일, 향년 94세. 예순에 시작한 길을 서른네 해 동안 걸었습니다.</p></li></ol></div></div>
+
+<div class="view" id="v-museum"><div class="top"><h2>閔 패류연구소</h2><p class="lead">1997년 서울 역삼동에 문을 연 연구소입니다. 국내외 패류 10만여 개체를 분류해 보관했고, 국가 생물지를 쓰는 연구자와 과학전람회를 준비하는 학생들이 이곳의 표본을 찾았습니다.</p></div>
+<div class="wide"><img src="img/hall.jpg" srcset="img/hall-s.jpg 800w, img/hall.jpg 1600w" sizes="100vw" alt="閔 패류연구소 메인 전시실 전경" width="1600" height="1188"></div><div class="wall" id="gal"><figure><button type="button" data-i="1" aria-label="메인 전시실 크게 보기"><img src="img/hall2.jpg" srcset="img/hall2-s.jpg 800w, img/hall2.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="메인 전시실. 분류별로 진열한 패류 표본" loading="lazy" width="1600" height="1188"></button><figcaption><b>메인 전시실</b>분류별로 진열한 패류 표본</figcaption></figure><figure><button type="button" data-i="2" aria-label="로비 크게 보기"><img src="img/lobby.jpg" srcset="img/lobby-s.jpg 800w, img/lobby.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="로비. 대왕조개와 산호, 대형 고둥, 제주 돌하르방" loading="lazy" width="1600" height="1188"></button><figcaption><b>로비</b>대왕조개와 산호, 대형 고둥, 제주 돌하르방</figcaption></figure><figure><button type="button" data-i="3" aria-label="표본 서랍장 크게 보기"><img src="img/drawer.jpg" srcset="img/drawer-s.jpg 800w, img/drawer.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="표본 서랍장. 분류군별로 라벨을 붙여 수납한 표본과 위쪽의 액침 표본" loading="lazy" width="1600" height="1188"></button><figcaption><b>표본 서랍장</b>분류군별로 라벨을 붙여 수납한 표본과 위쪽의 액침 표본</figcaption></figure><figure><button type="button" data-i="4" aria-label="수장 서랍장 크게 보기"><img src="img/drawer2.jpg" srcset="img/drawer2-s.jpg 800w, img/drawer2.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="수장 서랍장. 분류체계 순서로 배열한 서랍 내부" loading="lazy" width="1600" height="1188"></button><figcaption><b>수장 서랍장</b>분류체계 순서로 배열한 서랍 내부</figcaption></figure><figure><button type="button" data-i="5" aria-label="표본실 크게 보기"><img src="img/store.jpg" srcset="img/store-s.jpg 800w, img/store.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="표본실. 서랍장과 대형 수장 캐비닛" loading="lazy" width="1600" height="1188"></button><figcaption><b>표본실</b>서랍장과 대형 수장 캐비닛</figcaption></figure><figure><button type="button" data-i="6" aria-label="작업실 크게 보기"><img src="img/work.jpg" srcset="img/work-s.jpg 800w, img/work.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="작업실. 채집한 표본을 씻고 말리고 동정하던 곳" loading="lazy" width="1600" height="1188"></button><figcaption><b>작업실</b>채집한 표본을 씻고 말리고 동정하던 곳</figcaption></figure><figure><button type="button" data-i="7" aria-label="암석 천공성 패류 크게 보기"><img src="img/rock.jpg" srcset="img/rock-s.jpg 800w, img/rock.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="암석 천공성 패류. 바위에 구멍을 뚫고 사는 조개류의 흔적을 간직한 표본" loading="lazy" width="1600" height="1188"></button><figcaption><b>암석 천공성 패류</b>바위에 구멍을 뚫고 사는 조개류의 흔적을 간직한 표본</figcaption></figure><figure><button type="button" data-i="8" aria-label="목재 천공성 패류 크게 보기"><img src="img/wood.jpg" srcset="img/wood-s.jpg 800w, img/wood.jpg 1600w" sizes="(max-width:860px) 92vw, 50vw" alt="목재 천공성 패류. 배좀벌레조개류가 파고든 유목과 액침 표본" loading="lazy" width="1600" height="1188"></button><figcaption><b>목재 천공성 패류</b>배좀벌레조개류가 파고든 유목과 액침 표본</figcaption></figure></div></div>
+
+<div class="view" id="v-names"><div class="top" style="text-align:center"><h2>이름을 지어 주다</h2><p class="lead" style="margin-inline:auto">학명만 있던 조개들에게 선생은 생김새와 무늬를 살린 우리말 이름을 붙였습니다. 그중 아홉을 여기에 모십니다.</p></div>
+<ul class="names"><li>동범산호살이고둥<small>제주 바다를 기록한 고동범 원장의 이름을 담아</small></li><li>배불뚝이 떠돌이 고둥<small>크기 1밀리미터</small></li><li>주머니 구슬 우렁이</li><li>작은비단가리맛<small>2014년 한국 미기록종 보고</small></li><li>굵은 줄 꼬마이랑 조개</li><li>녹껍질높은대양조개<small>2014년 한국 미기록종 보고</small></li><li>떠돌이 짧은 바늘 고둥</li><li>옆줄 두툼 입술 작은 귀 고둥</li><li>오봉산입술대고둥아재비<small>2018년 신종 발표</small></li></ul>
+<div class="sec light"><div class="wrap fig"><div><b>700여 종</b><p>우리말 이름을 붙인 한국산 조개 (2002년 기준)</p></div><div><b>2,338종</b><p>우리말 이름을 정리한 외래 패류 (2007년 논문)</p></div><div><b>360종</b><p>2002년 목록에 새로 더한 미기록종</p></div></div></div></div>
+
+<div class="view" id="v-works"><div class="top"><h2>저작</h2><p class="lead">일흔 무렵 첫 원색 도감을 펴내고, 여든일곱까지 쓰기를 멈추지 않았습니다.</p></div>
+<div class="sec light"><div class="wrap two"><div><h3>도감과 단행본</h3><ol class="bib"><li><time>1999</time><div><h4>『소장 연체동물 목록집』</h4><p>민덕기</p><p>민패류연구소</p></div></li><li><time>2001</time><div><h4>『신원색 한국패류도감』</h4><p>권오길·민덕기·이종락·이준상·제종길·최병래</p><p>1,207종 수록, 도서출판 한글</p></div></li><li><time>2004</time><div><h4>『한국패류도감 (증보개정판)』</h4><p>민덕기·이준상·고동범·제종길</p><p>1,681종 수록, 도서출판 한글</p></div></li><li><time>2005</time><div><h4>『한국의 조개』</h4><p>민덕기 외</p><p>해산패류 510종</p></div></li><li><time>2005</time><div><h4>『우렁이와 달팽이』</h4><p>이준상·민덕기</p><p>비해산 연체동물 178종</p></div></li><li><time>2007</time><div><h4>『세계패류도감』</h4><p>민덕기·이준상</p><p>외국산 연체동물 2,356종</p></div></li><li><time>2019</time><div><h4>『한국의 비해산 패류』</h4><p>이준상·민덕기</p><p>비해산 패류 188종, 황소걸음 아카데미</p></div></li></ol></div><div><h3>한국패류학회지 논문</h3><ol class="bib"><li><time>2002</time><div><h4>「한국산 연체동물 목록」</h4><p>이준상·민덕기</p><p>18(2): 93–217</p></div></li><li><time>2004</time><div><h4>「한국산 개오지붙이과의 분류 및 기재」</h4><p>이준상·고동범·민덕기</p><p>20(2): 141–154</p></div></li><li><time>2007</time><div><h4>「국내도입 외래 연체동물 패각의 우리말 이름」</h4><p>이준상·민덕기</p><p>23(1): 105–154</p></div></li><li><time>2010</time><div><h4>「국내 유입 외래 연체동물」</h4><p>이준상·이용석·민덕기</p><p>26(1): 45–49</p></div></li><li><time>2014</time><div><h4>「한국산 미기록 해산 이매패류 2종」</h4><p>이준상·이용석·민덕기</p><p>30(2): 135–138</p></div></li><li><time>2014</time><div><h4>「한국산 미기록 해산 복족류 3종」</h4><p>이준상·이용석·민덕기</p><p>30(3): 299–302</p></div></li><li><time>2018</time><div><h4>「한국산 입술대고둥아재비과 1 신종」</h4><p>이준상·민덕기</p><p>34(2): 121–123</p></div></li></ol></div></div></div>
+<div class="sec"><div class="wrap"><h2>함께한 사람들</h2><ul class="ppl"><li><h3>이준상 박사</h3><p class="role">한국연체동물연구소, 전 한국패류학회 회장</p><p>20여 년을 함께한 분류학의 동반자. 도감 다섯 권과 논문 일곱 편을 같이 썼습니다.</p></li><li><h3>이용석 교수</h3><p class="role">순천향대학교 생명과학과, 한국패류학회 회장</p><p>2010년과 2014년, 외래종과 미기록 해산패류를 밝힌 논문 세 편을 함께 발표했습니다.</p></li><li><h3>제종길 박사</h3><p class="role">해양학자, (사)도시인숲 이사장</p><p>2001년과 2004년 두 도감의 공저자로, 우리말 이름과 생태 기록의 정확성을 더했습니다.</p></li><li><h3>고동범 원장</h3><p class="role">제주 한빛정신과의원, 수중촬영가</p><p>2004년 도감에 수중 생태사진 200여 종을 실었습니다. 선생은 고마움을 담아 ‘동범산호살이고둥’이라 이름 지었습니다.</p></li></ul><p class="note">2001년 『신원색 한국패류도감』은 권오길 교수(강원대), 최병래 교수(성균관대), 이종락 연구자와도 함께 썼습니다.</p></div></div></div>
+
+<div class="view" id="v-records"><div class="top"><h2>나누고 가신 것</h2><p class="lead">선생은 2001년부터 2007년까지 전국 여섯 기관에 누적 1,305종의 표본을 기증했습니다.</p>
+<table class="gift"><thead><tr><th style="width:16%">시기</th><th>기증처</th><th style="width:18%">종수</th><th style="width:20%">수량</th></tr></thead><tbody><tr><td>2001. 6</td><th scope="row">목포 자연사박물관</th><td>205종</td><td>596개체</td></tr><tr><td>2001. 12</td><th scope="row">한남대학교 자연사박물관</th><td>272종</td><td>1,245점</td></tr><tr><td>2002. 12</td><th scope="row">부산 해양박물관</th><td>248종</td><td>약 1,300개체</td></tr><tr><td>2004. 5</td><th scope="row">전라남도 해양수산과학관</th><td>245종</td><td>미기재</td></tr><tr><td>2004. 12</td><th scope="row">계룡산 자연사박물관</th><td>260종</td><td>1,211개체</td></tr><tr><td>2007. 7</td><th scope="row">거제 외도 보타니아</th><td>75종</td><td>187개체</td></tr></tbody></table>
+<p class="note">종수와 수량은 유족이 제공한 이력서를 따랐습니다. 한남대학교의 수량은 박물관 기록(271종 1,245점)에서 옮겼습니다. 외도 보타니아에는 세계 패류도 함께 기증했습니다.</p></div>
+<div class="sec light"><div class="wrap"><h2 style="margin-bottom:64px">기록 속의 선생</h2><div class="two"><div><h3>국가 문헌</h3><ul class="recs"><li><h4>『대한민국 생물지』</h4><p>국립생물자원관. 연구소 보관 표본을 기재 연구 재료로 명시.</p></li><li><h4>『국가 생물종 목록』</h4><p>국립생물자원관. 자생 연체동물 발굴 공로자로 선생을 기록.</p></li><li><h4>『한반도 고유종』</h4><p>국립생물자원관. 쇠평지달팽이, 금강입술대고둥 등의 표본 소장기관으로 등재.</p></li><li><h4>『멸종위기 야생동·식물 적색자료집』</h4><p>국립생물자원관. 종 평가의 핵심 문헌으로 저작 인용.</p></li><li><h4>수생태계 조사 및 건강성 평가 지침</h4><p>환경부. 『신원색 한국패류도감』을 공식 참고문헌으로 채택.</p></li><li><h4>『한국민족문화대백과사전』</h4><p>한국학중앙연구원. 연체동물 표제어의 참고문헌으로 수록.</p></li></ul></div><div><h3>언론과 방송</h3><ul class="press"><li><time>2001. 6. 12</time><p><b>부산일보</b> [책세상] 신원색 한국패류도감</p></li><li><time>2001. 12. 25</time><p><b>동아일보</b> 목포 ‘한국의 조개’ 상설 전시</p></li><li><time>2002. 10. 20</time><p><b>동아일보</b> [외곬] 한국조개 1700여종 수집 ‘민 패류연구소’ 민덕기 소장</p></li><li><time>2008</time><p><b>MBC</b> 람사르총회 특집 다큐 「지리산, 유전자원의 보고, 왕등재 습지」 출연</p></li></ul></div></div></div></div></div>
+
+<div class="view" id="v-catalog"><div class="top"><h2>소장목록</h2><p class="lead">선생이 남긴 두 목록을 이름, 학명, 과명으로 찾아볼 수 있습니다.</p></div>
+<div class="sec light" style="padding-top:clamp(48px,6vw,80px)"><div class="wrap">
+<div class="tool"><div class="tabs" role="group" aria-label="목록 선택"><button class="btn" type="button" id="tK" aria-pressed="true">한국산 연체동물</button><button class="btn" type="button" id="tW" aria-pressed="false">세계패류 소장목록</button></div><input id="q" type="search" placeholder="예: 집낙지, Argonauta" aria-label="목록 검색"><select id="g" aria-label="분류군"></select></div>
+<p id="count" role="status">목록을 불러오는 중입니다.</p>
+<table id="catb"><thead><tr><th>번호</th><th>우리말 이름</th><th>학명</th><th>과명</th></tr></thead><tbody id="rows"></tbody></table>
+<div class="pager"><button class="btn" type="button" id="pv">이전</button><span id="pg"></span><button class="btn" type="button" id="nx">다음</button></div><p class="note" id="about"></p></div></div></div>
+</main>
+<footer class="end"><p>선생님, 고맙습니다.<br>편히 쉬십시오.</p><small>故 민덕기(閔德基, 1932–2026) 선생 추모 홈페이지, 閔 패류연구소<br>유족이 제공한 이력서와 국립생물자원관, 한국패류학회지, 언론 기록을 바탕으로 정리했습니다.<br>『한국패류도감』의 수록 종수는 학술 문헌의 1,681종을 따랐으며, 이력서에는 1,754종으로 적혀 있습니다.</small></footer>
+<dialog id="dlg"><img id="dimg" alt=""><div><span id="dcap"></span><button class="btn" type="button" id="dx">닫기</button></div></dialog>
+<script src="js/lyrics.js"></script>
+<script src="js/site.js"></script>
+</body>
+</html>
