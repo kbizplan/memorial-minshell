@@ -1,6 +1,6 @@
 // 故 민덕기 선생 추모 홈페이지
 const $=i=>document.getElementById(i),still=matchMedia('(prefers-reduced-motion:reduce)').matches;
-const src={K:['data/korea.js?v=5','KOREA'],W:['data/world.js','WORLD'],N:['data/names.js','NAMES']},PDF='data/korea-2002.pdf';
+const src={K:['data/korea.js?v=7','KOREA'],W:['data/world.js?v=6','WORLD'],N:['data/names.js','NAMES']},PDF='data/korea-2002.pdf';
 const load=k=>src[k][2]||(src[k][2]=new Promise((ok,no)=>{const s=document.createElement('script');s.src=src[k][0];s.onload=()=>ok(window[src[k][1]]);s.onerror=e=>{src[k][2]=null;no(e)};document.head.append(s)}));
 const label=(b,t)=>{b.setAttribute('aria-label',t);b.title=t};
 
@@ -92,10 +92,12 @@ addEventListener('DOMContentLoaded',go);
 }
 
 /* 소장목록 */
-const about={K:'이준상·민덕기 (2002), 「한국산 연체동물 목록」, 한국패류학회지 18(2): 93–217에 실린 1,560종입니다. 스캔한 논문의 글자를 옮긴 뒤 원문과 대조해 바로잡았습니다. 학명과 국명은 2002년 발표 당시의 표기이며, 드물게 옮긴 오류가 남아 있을 수 있습니다.'+(PDF?' 번호를 누르면 논문 원문이 열립니다.':''),W:'선생의 2011년 소장목록 7,186건입니다. 목록의 행 수이며 종의 수나 개체 수와는 다릅니다. 학명과 국명은 원자료의 표기를 그대로 두었습니다.'};
+const about={K:'출처: 이준상·민덕기 (2002), 「한국산 연체동물 목록」, 한국패류학회지 18(2): 93–217에 실린 1,560종입니다. 1,560건을 논문 원문과 한 줄씩 대조했습니다. 학명, 명명자, 국명, 과명은 2002년 논문에 인쇄된 표기를 고치지 않고 그대로 옮겼으므로 지금 쓰는 학명이나 분류와 다를 수 있습니다. 이름 뒤의 표시도 논문에 인쇄된 그대로입니다. 신칭은 이 논문에서 새로 지은 이름, 국명 신칭은 이미 기록된 종에 새로 붙인 우리말 이름, 개칭은 바꾼 이름입니다.'+(PDF?' 번호를 누르면 논문 원문이 열립니다.':''),W:'출처: 민덕기 선생의 2011년 소장목록 7,186건. 목록의 행 수이며 종의 수나 개체 수와는 다릅니다. 학명과 국명은 원자료의 표기를 그대로 두었습니다.'};
+// 학명만 기울여 쓰고 명명자와 연도는 바로 쓴다
+const LATIN=/^[A-Z][a-z]+(?: \([A-Z][a-z]+\))?(?: [A-Z][a-z]+(?= [a-z]{3,} \())?(?: (?!(?:de|von|van|da|du|la|le|di|den|der|in|var|and|et|al|ex|sp|cf|aff|ssp|subsp)\b)[a-z][a-z-]+(?![\w.']))*/;
 let cur='K',page=0,hit=[],all=[];const N=20;
-function draw(){const n=Math.max(1,Math.ceil(hit.length/N));$('rows').replaceChildren(...hit.slice(page*N,page*N+N).map(r=>{const tr=document.createElement('tr');[r[1],r[4]||(cur==='K'?'(판독 보류)':'–'),r[3],r[2]].forEach((v,i)=>{const td=document.createElement('td');if(!i&&cur==='K'&&PDF&&r[5]){const a=document.createElement('a');a.href=PDF+'#page='+r[5];a.target='_blank';a.rel='noopener';a.textContent=v;td.append(a)}else td.textContent=v;tr.append(td)});return tr}));
+function draw(){const n=Math.max(1,Math.ceil(hit.length/N));$('rows').replaceChildren(...hit.slice(page*N,page*N+N).map(r=>{const tr=document.createElement('tr');[r[1],r[4]||(cur==='K'?'(판독 보류)':'–'),r[3],r[2]].forEach((v,i)=>{const td=document.createElement('td');if(!i&&cur==='K'&&PDF&&r[5]){const a=document.createElement('a');a.href=PDF+'#page='+r[5];a.target='_blank';a.rel='noopener';a.textContent=v;td.append(a)}else if(i===2){const m=v.match(LATIN),k=m?m[0].length:0,e=document.createElement('i');e.textContent=v.slice(0,k);td.append(e,v.slice(k))}else td.textContent=v;if(i===1&&r[6]){const s=document.createElement('small');s.textContent='('+r[6]+')';td.append(s)}tr.append(td)});return tr}));
 $('count').textContent=hit.length?hit.length.toLocaleString()+'건':'찾는 이름이 목록에 없습니다. 다른 이름이나 학명으로 찾아보세요.';$('pg').textContent=(page+1)+' / '+n;$('pv').disabled=!page;$('nx').disabled=page+1>=n}
-function find(){const q=$('q').value.trim().toLowerCase().replace(/\s/g,''),g=$('g').value;page=0;hit=all.filter(r=>(!g||r[0]===g)&&(!q||(r[1]+'|'+r[2]+'|'+r[3]+'|'+r[4]).toLowerCase().replace(/\s/g,'').includes(q)));draw()}
-async function pick(k){cur=k;$('tK').setAttribute('aria-pressed',k==='K');$('tW').setAttribute('aria-pressed',k==='W');$('about').textContent=about[k];try{const d=await load(k);if(cur!==k)return;all=d;$('g').replaceChildren(new Option('전체 분류군',''),...[...new Set(d.map(r=>r[0]))].map(v=>new Option(v,v)));find()}catch{$('count').textContent='목록을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.'}}
-$('tK').onclick=()=>pick('K');$('tW').onclick=()=>pick('W');$('q').oninput=find;$('g').onchange=find;$('pv').onclick=()=>{page--;draw()};$('nx').onclick=()=>{page++;draw()};
+function find(){const q=$('q').value.trim().toLowerCase().replace(/\s/g,''),g=$('g').value,m=cur==='K'?$('mk').value:'';page=0;hit=all.filter(r=>(!g||r[0]===g)&&(!m||r[6]===m)&&(!q||(r[1]+'|'+r[2]+'|'+r[3]+'|'+r[4]).toLowerCase().replace(/\s/g,'').includes(q)));draw()}
+async function pick(k){cur=k;$('tK').setAttribute('aria-pressed',k==='K');$('tW').setAttribute('aria-pressed',k==='W');$('about').textContent=about[k];try{const d=await load(k);if(cur!==k)return;all=d;const w=k==='W';$('mk').hidden=w;$('mk').parentNode.classList.toggle('w',w);$('mk').replaceChildren(new Option('모든 이름',''),...['신칭','국명 신칭','개칭'].map(v=>new Option(v,v)));$('g').replaceChildren(new Option('전체 분류군',''),...[...new Set(d.map(r=>r[0]))].map(v=>new Option(v,v)));find()}catch{$('count').textContent='목록을 불러오지 못했습니다. 페이지를 새로 고쳐 주세요.'}}
+$('tK').onclick=()=>pick('K');$('tW').onclick=()=>pick('W');$('q').oninput=find;$('g').onchange=$('mk').onchange=find;$('pv').onclick=()=>{page--;draw()};$('nx').onclick=()=>{page++;draw()};
